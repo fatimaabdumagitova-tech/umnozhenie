@@ -492,9 +492,8 @@ function onDigit(d){
   if(d===s.v){putRes(s,d);sOk();say(goodOf(s));partDone(s);advance();}
   else{var st0=S.steps;putRes(s,d,"bad");S.busy=true;setTimeout(function(){if(S.steps!==st0)return;clearRes(s);S.busy=false;},650);wrongMsg(s);}
 }
-function partDone(s){   /* неполное произведение дописано — отделяем в нём классы точкой */
-  if(s.st!=="m"||!s.two||!(s.fin||(s.last&&!s.nc)))return;
-  classDots(s.row,tz(S.A)+s.g,String(partial(s.g)).length);
+function partDone(s){   /* неполные произведения пишем цифрами подряд, без точки: второе сдвинуто влево,
+                           и его точка оказалась бы не на границе классов столбика. Точки — в множителях и в ответе. */
 }
 function finish(){
   S.phase="done";setTarget();keys();
